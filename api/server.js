@@ -1,4 +1,3 @@
-// index.js
 const express = require('express');
 const app = express();
 
@@ -34,7 +33,7 @@ public class HttpSimulation {
             while ((line = reader.readLine()) != null) {
                 content.append(line).append("\\n");
                 if (content.length() >= 500) {
-                    break; // Stop reading after 500 characters
+                    break;
                 }
             }
 
@@ -69,7 +68,7 @@ const data = {
   3: { message: "This is JSON for /3", status: "success" }
 };
 
-// Route for dynamic responses
+// Routes
 app.get('/:id', (req, res) => {
   const id = req.params.id;
 
@@ -83,8 +82,5 @@ app.get('/:id', (req, res) => {
   }
 });
 
-// Start server
-const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+// Export the Express app as a serverless function
+module.exports = app;
